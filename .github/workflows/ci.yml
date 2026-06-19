@@ -20,7 +20,7 @@ jobs:
       TCMB_API_KEY: test
       FRED_API_KEY: test
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: ruby/setup-ruby@v1
         with:
           bundler-cache: true
@@ -31,7 +31,7 @@ jobs:
     if: ${{ github.event_name == 'push' }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: elgohr/Publish-Docker-Github-Action@v5
         with:
           name: lineofflight/frankfurter
@@ -46,7 +46,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Extract version from tag
         id: extract_version
         run: |
